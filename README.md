@@ -102,9 +102,9 @@ These are the tolerances of the test suite, which runs on Linux, macOS and Windo
 
 The kinetic term is diagonal in Fourier space and the potential in real space, so each step alternates between the two:
 
-$$
+```math
 e^{-iH\,dt/\hbar} = e^{-iV\,dt/2\hbar}\; e^{-iT\,dt/\hbar}\; e^{-iV\,dt/2\hbar} + O(dt^3)
-$$
+```
 
 Every factor has modulus one, so the norm is conserved for any `dt`. Order 4 chains three of these steps (Yoshida, 1990). Ground states minimise the energy with a preconditioned conjugate gradient, and bound states use LOBPCG from SciPy.
 
