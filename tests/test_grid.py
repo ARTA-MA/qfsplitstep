@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from splitstep import Grid, gaussian_packet
+from qfsplitstep import Grid, gaussian_packet
 
 
 def test_coordinates_are_periodic_and_include_the_origin():

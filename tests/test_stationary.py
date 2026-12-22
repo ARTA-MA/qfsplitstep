@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from splitstep import (
+from qfsplitstep import (
     ConvergenceError,
     Grid,
     Hamiltonian,

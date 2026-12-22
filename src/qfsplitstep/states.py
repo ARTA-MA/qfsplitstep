@@ -7,7 +7,7 @@ from collections.abc import Sequence
 import numpy as np
 from numpy.typing import NDArray
 
-from splitstep.grid import Grid
+from qfsplitstep.grid import Grid
 
 __all__ = ["gaussian_packet"]
 

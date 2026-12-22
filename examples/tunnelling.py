@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from splitstep import Grid, Hamiltonian, evolve, gaussian_packet
+from qfsplitstep import Grid, Hamiltonian, evolve, gaussian_packet
 
 IMAGES = Path(__file__).parents[1] / "docs" / "images"
 K0, ENERGY = 1.0, 0.5
@@ -53,7 +53,7 @@ def main():
     fine = np.linspace(0.0, 1.2, 200)
     curve = [np.sum(weights * exact_transmission(k, height)) for height in fine]
     right.plot(fine / ENERGY, curve, color="black", linewidth=1, label="exact")
-    right.plot(heights / ENERGY, measured, "o", color="#D55E00", label="splitstep")
+    right.plot(heights / ENERGY, measured, "o", color="#D55E00", label="qfsplitstep")
     right.set(xlabel="barrier height / mean energy", ylabel="transmission", ylim=(0, 1.05))
     right.set_title("Transmission of the packet")
     right.legend(frameon=False)

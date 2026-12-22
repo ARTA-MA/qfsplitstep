@@ -2,6 +2,16 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Before 1.0 a minor version can change the interface.
 
+## [0.2.0] - 2026-12-22
+
+### Changed
+
+- The package is now `qfsplitstep`. It was `splitstep` in 0.1.0. Only the name in the imports changes.
+
+### Added
+
+- The report on the FFT and its use in quantum mechanics, in English and Spanish, with its LaTeX source.
+
 ## [0.1.0] - 2026-12-22
 
 First release as an installable package.
@@ -27,4 +37,5 @@ First release as an installable package.
 
 - The harmonic oscillator script, the plots of discrete transforms and the coursework report. They are in the tag `coursework`.
 
-[0.1.0]: https://github.com/Alisama20/splitstep/releases/tag/v0.1.0
+[0.2.0]: https://github.com/Alisama20/qfsplitstep/releases/tag/v0.2.0
+[0.1.0]: https://github.com/Alisama20/qfsplitstep/releases/tag/v0.1.0

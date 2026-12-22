@@ -9,7 +9,7 @@ import numpy as np
 import scipy.fft
 from numpy.typing import ArrayLike, NDArray
 
-from splitstep.grid import Grid
+from qfsplitstep.grid import Grid
 
 __all__ = ["Hamiltonian"]
 

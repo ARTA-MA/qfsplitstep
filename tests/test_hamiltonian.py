@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from splitstep import Grid, Hamiltonian, gaussian_packet
+from qfsplitstep import Grid, Hamiltonian, gaussian_packet
 
 
 def test_energy_of_a_packet_in_a_harmonic_trap():

@@ -1,6 +1,6 @@
-# splitstep
+# qfsplitstep
 
-[![CI](https://github.com/Alisama20/splitstep/actions/workflows/ci.yml/badge.svg)](https://github.com/Alisama20/splitstep/actions/workflows/ci.yml)
+[![CI](https://github.com/Alisama20/qfsplitstep/actions/workflows/ci.yml/badge.svg)](https://github.com/Alisama20/qfsplitstep/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
@@ -13,14 +13,14 @@ A small Python library that solves the Schrödinger and Gross-Pitaevskii equatio
 - **Bound states** of any potential, without storing a matrix.
 - **Absorbing layers** for packets that leave the box.
 
-It only needs NumPy and SciPy. The tests compare every solver with solutions known in closed form.
+It only needs NumPy and SciPy. The tests compare every solver with solutions known in closed form. The theory is in the report, in [English](report-en.pdf) and [Spanish](report-es.pdf).
 
 <br clear="right">
 
 ## Installation
 
 ```bash
-pip install git+https://github.com/Alisama20/splitstep
+pip install git+https://github.com/Alisama20/qfsplitstep
 ```
 
 ## Quick start
@@ -29,7 +29,7 @@ A Gaussian packet hits a barrier as high as its mean energy:
 
 ```python
 import numpy as np
-from splitstep import Grid, Hamiltonian, evolve, gaussian_packet
+from qfsplitstep import Grid, Hamiltonian, evolve, gaussian_packet
 
 grid = Grid(points=2048, length=400.0)
 system = Hamiltonian(grid, lambda x: 0.5 / np.cosh(x) ** 2)
@@ -44,7 +44,7 @@ transmitted = grid.integrate(abs(result.final) ** 2 * (x > 0))  # 0.690
 The levels of a double well:
 
 ```python
-from splitstep import eigenstates
+from qfsplitstep import eigenstates
 
 well = Hamiltonian(Grid(512, 12.0), lambda x: (x**2 - 4) ** 2 / 4)
 energies, states = eigenstates(well, 6)
@@ -53,7 +53,7 @@ energies, states = eigenstates(well, 6)
 A condensate in a two-dimensional trap:
 
 ```python
-from splitstep import ground_state
+from qfsplitstep import ground_state
 
 trap = Hamiltonian(Grid((128, 128), 24.0), lambda x, y: (x**2 + y**2) / 2, interaction=500.0)
 result = ground_state(trap)
@@ -98,6 +98,17 @@ Each script in [`examples/`](examples) writes the figure shown here. They also n
 
 These are the tolerances of the test suite, which runs on Linux, macOS and Windows.
 
+## Report
+
+A 17-page report explains the mathematics the library is built on, in two languages:
+
+| | PDF | LaTeX source |
+|---|---|---|
+| English | [Discrete and Fast Fourier Transform](report-en.pdf) | [`latex/main_EN.tex`](latex/main_EN.tex) |
+| Español | [Transformada de Fourier Discreta y Rápida](report-es.pdf) | [`latex/main_ES.tex`](latex/main_ES.tex) |
+
+It derives the FFT, builds it in a recursive and an iterative form, and checks both against transforms known in closed form. Then it applies the FFT to the Schrödinger equation, stationary and in time, and finds the ground state of the harmonic oscillator. Its figures come from the first version of the code. The two functions are still here, in [`qfsplitstep.radix2`](src/qfsplitstep/radix2.py), written to be read.
+
 ## How it works
 
 The kinetic term is diagonal in Fourier space and the potential in real space, so each step alternates between the two:
@@ -124,7 +135,11 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) ex
 
 See [CITATION.cff](CITATION.cff), or use "Cite this repository" on GitHub.
 
-The project began as coursework at the University of Granada. The original code and report are in the tag [`coursework`](https://github.com/Alisama20/splitstep/tree/coursework). The FFT written for it is still here, in [`splitstep.radix2`](src/splitstep/radix2.py), as a readable reference.
+## Author
+
+**Ali-Salem A. Rabah**
+
+Project began as part of the coursework for *Mathematical and Numerical Complements* — Master's Degree in Physics: Radiation, Nanotechnology, Particles and Astrophysics, University of Granada, Spain.
 
 ## License
 

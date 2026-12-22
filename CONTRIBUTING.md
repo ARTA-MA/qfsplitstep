@@ -5,8 +5,8 @@
 With [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/Alisama20/splitstep
-cd splitstep
+git clone https://github.com/Alisama20/qfsplitstep
+cd qfsplitstep
 uv sync --all-extras
 ```
 
