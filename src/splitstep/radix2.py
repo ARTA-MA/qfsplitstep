@@ -1,85 +1,75 @@
-"""FFT implementations (Cooley-Tukey radix-2).
+"""Radix-2 Cooley-Tukey FFT, written to be read.
 
-Two reference implementations are provided:
-  * fft_rec — recursive (decimation-in-time)
-  * fft_it  — iterative with bit-reversal permutation
-
-Both require the input length N to be a power of two. Setting
-``inverse=True`` computes the inverse DFT with the standard 1/N scaling.
+The solvers use :mod:`scipy.fft`, which is much faster and takes any length.
+These two functions show how the algorithm works, and the tests use them as an
+independent check of the transform.
 """
+
+from __future__ import annotations
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
+__all__ = ["fft_iterative", "fft_recursive"]
 
-def fft_rec(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
-    """Transform a signal of length N = 2^m, recursively."""
-    x = np.asarray(x, dtype=np.complex128)
-    N = x.shape[0]
 
-    if N == 1:
-        return x.copy()
-    if N % 2 != 0:
-        raise ValueError("N must be a power of 2")
+def _check(x: ArrayLike) -> NDArray[np.complex128]:
+    signal = np.array(x, dtype=np.complex128)
+    if signal.ndim != 1:
+        raise ValueError(f"the signal must have one dimension, got {signal.ndim}")
+    n = len(signal)
+    if n == 0 or n & (n - 1):
+        raise ValueError(f"the length must be a power of 2, got {n}")
+    return signal
 
+
+def _twiddles(n: int, inverse: bool) -> NDArray[np.complex128]:
+    # One exponential per factor. Multiplying by the first root again and again
+    # is the textbook form, but its rounding error grows with n.
     sign = 1 if inverse else -1
-
-    X_even = fft_rec(x[::2], inverse)
-    X_odd = fft_rec(x[1::2], inverse)
-
-    X = np.zeros(N, dtype=np.complex128)
-    W1 = np.exp(sign * 2j * np.pi / N)  # W_N
-    W = 1.0 + 0j
-
-    for k in range(N // 2):
-        t = W * X_odd[k]
-        X[k] = X_even[k] + t
-        X[k + N // 2] = X_even[k] - t  # periodicity
-        W *= W1
-
-    if inverse:
-        X /= 2
-    return X
+    return np.exp(sign * 2j * np.pi * np.arange(n // 2) / n)
 
 
-def fft_it(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
-    """Transform a signal of length N = 2^m, with a loop over stages."""
-    x = np.array(x, dtype=np.complex128)
-    N = x.shape[0]
-    if (N & (N - 1)) != 0:
-        raise ValueError("N must be a power of 2")
+def fft_recursive(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
+    """Transform by splitting the signal into even and odd samples.
 
-    nbits = int(np.log2(N))
+    Follows the conventions of :func:`numpy.fft.fft` and, with
+    ``inverse=True``, of :func:`numpy.fft.ifft`.
+    """
+    signal = _check(x)
 
-    def bit_reverse(n: int, bits: int) -> int:
-        r = 0
-        for _ in range(bits):
-            r = (r << 1) | (n & 1)  # append LSB of n to r
-            n >>= 1
-        return r
+    def transform(signal: NDArray[np.complex128]) -> NDArray[np.complex128]:
+        n = len(signal)
+        if n == 1:
+            return signal
+        even = transform(signal[::2])
+        odd = _twiddles(n, inverse) * transform(signal[1::2])
+        return np.concatenate([even + odd, even - odd])
 
-    # 1) bit-reversal permutation
-    for i in range(N):
-        j = bit_reverse(i, nbits)
-        if j > i:
-            x[i], x[j] = x[j], x[i]
+    result = transform(signal)
+    return result / len(signal) if inverse else result
 
-    # 2) log2(N) butterfly stages
-    sign = 1 if inverse else -1
-    m = 2
-    while m <= N:
-        half = m // 2
-        Wm = np.exp(sign * 2j * np.pi / m)
-        for k in range(0, N, m):
-            W = 1.0 + 0j
-            for j in range(half):
-                t = W * x[k + j + half]
-                u = x[k + j]
-                x[k + j] = u + t
-                x[k + j + half] = u - t
-                W *= Wm
-        m *= 2
 
-    if inverse:
-        x /= N
-    return x
+def fft_iterative(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
+    """Transform with a bit-reversal permutation followed by butterflies.
+
+    Follows the conventions of :func:`numpy.fft.fft` and, with
+    ``inverse=True``, of :func:`numpy.fft.ifft`.
+    """
+    signal = _check(x)
+    n = len(signal)
+
+    reversed_index = np.zeros(1, dtype=np.intp)
+    while len(reversed_index) < n:
+        reversed_index = np.concatenate([2 * reversed_index, 2 * reversed_index + 1])
+    signal = signal[reversed_index]
+
+    size = 2
+    while size <= n:
+        blocks = signal.reshape(-1, size)
+        even = blocks[:, : size // 2].copy()
+        odd = _twiddles(size, inverse) * blocks[:, size // 2 :]
+        blocks[:, : size // 2] = even + odd
+        blocks[:, size // 2 :] = even - odd
+        size *= 2
+    return signal / n if inverse else signal
