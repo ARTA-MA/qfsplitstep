@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: "splitstep: split-step Fourier solver for the Schrödinger and Gross-Pitaevskii equations"
+type: software
+authors:
+  - family-names: Amari Rabah
+    given-names: Ali Salem
+version: 0.1.0
+date-released: 2026-12-22
+license: MIT
+repository-code: https://github.com/Alisama20/splitstep
