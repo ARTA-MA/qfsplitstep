@@ -2,9 +2,9 @@
 
 The library solves
 
-$$
+```math
 i\hbar\,\partial_t\psi = \left[-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf r, t) + g\,|\psi|^2\right]\psi
-$$
+```
 
 on a uniform periodic grid, with $\int|\psi|^2 = 1$. It is the Schrödinger equation for $g = 0$ and the Gross-Pitaevskii equation otherwise.
 
@@ -12,21 +12,21 @@ on a uniform periodic grid, with $\int|\psi|^2 = 1$. It is the Schrödinger equa
 
 One step of order 2 (Strang splitting) is
 
-1. $\psi \leftarrow e^{-i(V + g|\psi|^2)\,dt/2\hbar}\,\psi$
-2. $\hat\psi \leftarrow e^{-i\hbar k^2\,dt/2m}\,\hat\psi$, in Fourier space
+1. $`\psi \leftarrow e^{-i(V + g|\psi|^2)\,dt/2\hbar}\,\psi`$
+2. $`\hat\psi \leftarrow e^{-i\hbar k^2\,dt/2m}\,\hat\psi`$, in Fourier space
 3. step 1 again, with the potential at $t + dt$ and the new density.
 
 Steps 1 and 3 are exact for the interaction, because they do not change $|\psi|^2$. The kinetic step is exact for every wavenumber of the grid. The only error in time comes from $T$ and $V$ not commuting, and it goes as $dt^2$.
 
-Order 4 chains three of these steps with sizes $a\,dt$, $(1 - 2a)\,dt$ and $a\,dt$, where $a = 1/(2 - 2^{1/3})$. The middle one goes backwards in time. It costs three times as much per step, and pays off when the error must be small.
+Order 4 chains three of these steps with sizes $`a\,dt`$, $`(1 - 2a)\,dt`$ and $`a\,dt`$, where $a = 1/(2 - 2^{1/3})$. The middle one goes backwards in time. It costs three times as much per step, and pays off when the error must be small.
 
 An absorber $W \ge 0$ adds $-iW$ to the Hamiltonian. It is applied in two halves, before and after the whole step, so with order 4 the absorption itself is still of order 2.
 
 ### Choosing the grid and the time step
 
 - The largest wavenumber on the grid is $\pi/dx$. It must exceed the largest one in the state, including the speed it gains by falling in the potential.
-- The method is stable for any $dt$ without interaction, but not accurate. As a first guess, keep $dt\,(V_\text{max} - V_\text{min})/\hbar$ below 1 where the state lives, then halve $dt$ and compare.
-- With interaction, keep the phase of the largest wavenumber, $\hbar k_\text{max}^2\,dt/2m$, below $\pi$. Above it a numerical resonance can make noise grow.
+- The method is stable for any $dt$ without interaction, but not accurate. As a first guess, keep $`dt\,(V_\text{max} - V_\text{min})/\hbar`$ below 1 where the state lives, then halve $dt$ and compare.
+- With interaction, keep the phase of the largest wavenumber, $`\hbar k_\text{max}^2\,dt/2m`$, below $\pi$. Above it a numerical resonance can make noise grow.
 
 ## Ground states
 

@@ -4,7 +4,7 @@ title: "splitstep: split-step Fourier solver for the Schrödinger and Gross-Pita
 type: software
 authors:
   - family-names: Amari Rabah
-    given-names: Ali Salem
+    given-names: Ali-Salem
 version: 0.1.0
 date-released: 2026-12-22
 license: MIT
