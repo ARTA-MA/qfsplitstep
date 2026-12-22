@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from splitstep import Grid, Hamiltonian, absorbing_layer, evolve, gaussian_packet
+from qfsplitstep import Grid, Hamiltonian, absorbing_layer, evolve, gaussian_packet
 
 
 def free_packet(x, t, x0, width, k, hbar=1.0, mass=1.0):

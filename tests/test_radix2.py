@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from splitstep.radix2 import fft_iterative, fft_recursive
+from qfsplitstep.radix2 import fft_iterative, fft_recursive
 
 implementations = pytest.mark.parametrize("fft", [fft_recursive, fft_iterative])
 EPS = np.finfo(float).eps

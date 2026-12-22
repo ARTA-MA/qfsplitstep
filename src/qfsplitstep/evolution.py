@@ -8,8 +8,8 @@ import numpy as np
 import scipy.fft
 from numpy.typing import ArrayLike, NDArray
 
-from splitstep.grid import Grid
-from splitstep.hamiltonian import Hamiltonian
+from qfsplitstep.grid import Grid
+from qfsplitstep.hamiltonian import Hamiltonian
 
 __all__ = ["Evolution", "absorbing_layer", "evolve"]
 

@@ -10,7 +10,7 @@ import scipy.fft
 import scipy.sparse.linalg
 from numpy.typing import ArrayLike, NDArray
 
-from splitstep.hamiltonian import Hamiltonian
+from qfsplitstep.hamiltonian import Hamiltonian
 
 __all__ = ["ConvergenceError", "GroundState", "eigenstates", "ground_state"]
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 
-from splitstep import Grid, Hamiltonian, evolve, ground_state
+from qfsplitstep import Grid, Hamiltonian, evolve, ground_state
 
 IMAGES = Path(__file__).parents[1] / "docs" / "images"
 

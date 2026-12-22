@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation, PillowWriter
 
-from splitstep import Grid, Hamiltonian, absorbing_layer, evolve, gaussian_packet
+from qfsplitstep import Grid, Hamiltonian, absorbing_layer, evolve, gaussian_packet
 
 IMAGES = Path(__file__).parents[1] / "docs" / "images"
 WALL, SEPARATION, OPENING = 0.6, 4.0, 1.2
