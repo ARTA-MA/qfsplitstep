@@ -1,5 +1,4 @@
-"""
-Core FFT implementations (Cooley–Tukey radix-2).
+"""FFT implementations (Cooley-Tukey radix-2).
 
 Two reference implementations are provided:
   * fft_rec — recursive (decimation-in-time)
@@ -10,15 +9,12 @@ Both require the input length N to be a power of two. Setting
 """
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 
 
-# ==========================================
-# Recursive implementation
-# ==========================================
-
-def fft_rec(x, inverse=False):
-    """Recursive Cooley–Tukey FFT of a 1-D array of length N = 2^m."""
-    x = np.asarray(x, dtype=complex)
+def fft_rec(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
+    """Transform a signal of length N = 2^m, recursively."""
+    x = np.asarray(x, dtype=np.complex128)
     N = x.shape[0]
 
     if N == 1:
@@ -31,14 +27,14 @@ def fft_rec(x, inverse=False):
     X_even = fft_rec(x[::2], inverse)
     X_odd = fft_rec(x[1::2], inverse)
 
-    X = np.zeros(N, dtype=complex)
-    W1 = np.exp(sign * 2j * np.pi / N)   # W_N
+    X = np.zeros(N, dtype=np.complex128)
+    W1 = np.exp(sign * 2j * np.pi / N)  # W_N
     W = 1.0 + 0j
 
     for k in range(N // 2):
         t = W * X_odd[k]
         X[k] = X_even[k] + t
-        X[k + N // 2] = X_even[k] - t    # periodicity
+        X[k + N // 2] = X_even[k] - t  # periodicity
         W *= W1
 
     if inverse:
@@ -46,23 +42,19 @@ def fft_rec(x, inverse=False):
     return X
 
 
-# ==========================================
-# Iterative implementation (bit-reversal)
-# ==========================================
-
-def fft_it(x, inverse=False):
-    """Iterative Cooley–Tukey FFT of a 1-D array of length N = 2^m."""
-    x = np.asarray(x, dtype=complex).copy()
+def fft_it(x: ArrayLike, inverse: bool = False) -> NDArray[np.complex128]:
+    """Transform a signal of length N = 2^m, with a loop over stages."""
+    x = np.array(x, dtype=np.complex128)
     N = x.shape[0]
     if (N & (N - 1)) != 0:
         raise ValueError("N must be a power of 2")
 
     nbits = int(np.log2(N))
 
-    def bit_reverse(n, bits):
+    def bit_reverse(n: int, bits: int) -> int:
         r = 0
         for _ in range(bits):
-            r = (r << 1) | (n & 1)       # append LSB of n to r
+            r = (r << 1) | (n & 1)  # append LSB of n to r
             n >>= 1
         return r
 
@@ -91,15 +83,3 @@ def fft_it(x, inverse=False):
     if inverse:
         x /= N
     return x
-
-
-# ==========================================
-# Sanity check
-# ==========================================
-
-if __name__ == "__main__":
-    x = np.array([1.0, 1.0, 1.0, 1.0])
-    X = fft_it(x)
-    print("x =", x)
-    print("X = fft(x) =", X)
-    print("ifft(X) =", fft_it(X, inverse=True))

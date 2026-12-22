@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "splitstep"
+description = "Fast Fourier transforms and their use in quantum mechanics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ali Salem Amari Rabah" }]
+keywords = [
+    "schrodinger-equation",
+    "fft",
+    "quantum-mechanics",
+    "computational-physics",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.26"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+examples = ["matplotlib>=3.8"]
+
+[project.urls]
+Source = "https://github.com/Alisama20/splitstep"
+Issues = "https://github.com/Alisama20/splitstep/issues"
+
+[dependency-groups]
+dev = ["mypy>=1.13", "pytest>=8", "pytest-cov>=6", "ruff>=0.9"]
+
+[tool.hatch.version]
+path = "src/splitstep/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples"]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--strict-markers", "--doctest-modules"]
+testpaths = ["src", "tests"]
+filterwarnings = ["error"]
+
+[tool.coverage.run]
+source = ["splitstep"]
+branch = true
+
+[tool.mypy]
+strict = true
+packages = ["splitstep"]
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "C4", "D", "E", "F", "I", "NPY", "PT", "RUF", "SIM", "UP", "W"]
+ignore = [
+    "D105", # docstrings in magic methods
+    "D107", # __init__ is documented in the class
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"examples/*" = ["D103"]

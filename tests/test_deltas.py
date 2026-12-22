@@ -6,7 +6,7 @@ Analytical result: X[k] = exp(-j 2 pi k j0 / N).
 import numpy as np
 import pytest
 
-from fft import fft_rec, fft_it
+from splitstep.radix2 import fft_it, fft_rec
 
 TOL = 1e-10
 
