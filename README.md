@@ -10,9 +10,9 @@ pip install git+https://github.com/Alisama20/splitstep
 ```
 
 ```python
-from splitstep.radix2 import fft_it, fft_rec
+from splitstep.radix2 import fft_iterative, fft_recursive
 
-spectrum = fft_it([1, 0, 0, 0])
+spectrum = fft_iterative([1, 0, 0, 0])
 ```
 
 A general solver for the Schrödinger equation is on its way, see [#4](https://github.com/Alisama20/splitstep/issues/4).

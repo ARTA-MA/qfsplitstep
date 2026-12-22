@@ -21,7 +21,7 @@ psi_0(x) = pi^(-1/4) exp(-x^2 / 2).
 import matplotlib.pyplot as plt
 import numpy as np
 
-from splitstep.radix2 import fft_it
+from splitstep.radix2 import fft_iterative
 
 # ------------------------------
 # Parameters (natural units: hbar = m = omega = 1)
@@ -61,17 +61,17 @@ energies = []
 
 for step in range(n_steps):
     # Half kinetic kick in momentum space
-    psi_k = fft_it(psi)
+    psi_k = fft_iterative(psi)
     psi_k *= expT_half
-    psi = fft_it(psi_k, inverse=True)
+    psi = fft_iterative(psi_k, inverse=True)
 
     # Full potential kick in position space
     psi *= expV
 
     # Half kinetic kick in momentum space
-    psi_k = fft_it(psi)
+    psi_k = fft_iterative(psi)
     psi_k *= expT_half
-    psi = fft_it(psi_k, inverse=True)
+    psi = fft_iterative(psi_k, inverse=True)
 
     # Renormalise
     norm = np.sqrt(np.sum(np.abs(psi) ** 2) * dx)
@@ -79,8 +79,8 @@ for step in range(n_steps):
 
     # Energy estimator every 50 steps
     if step % 50 == 0:
-        psi_k = fft_it(psi)
-        T_psi = fft_it(0.5 * k**2 * psi_k, inverse=True)
+        psi_k = fft_iterative(psi)
+        T_psi = fft_iterative(0.5 * k**2 * psi_k, inverse=True)
         E_kin = np.real(np.sum(np.conj(psi) * T_psi) * dx)
         E_pot = np.real(np.sum(np.conj(psi) * V * psi) * dx)
         energies.append(E_kin + E_pot)
@@ -89,8 +89,8 @@ for step in range(n_steps):
 # Final energy and comparison
 # ------------------------------
 
-psi_k = fft_it(psi)
-T_psi = fft_it(0.5 * k**2 * psi_k, inverse=True)
+psi_k = fft_iterative(psi)
+T_psi = fft_iterative(0.5 * k**2 * psi_k, inverse=True)
 E_kin = np.real(np.sum(np.conj(psi) * T_psi) * dx)
 E_pot = np.real(np.sum(np.conj(psi) * V * psi) * dx)
 E0 = E_kin + E_pot
