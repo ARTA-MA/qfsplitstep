@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "splitstep"
-description = "Fast Fourier transforms and their use in quantum mechanics"
+description = "Split-step Fourier solver for the Schrödinger and Gross-Pitaevskii equations in 1D, 2D and 3D"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -12,12 +12,14 @@ license-files = ["LICENSE"]
 authors = [{ name = "Ali Salem Amari Rabah" }]
 keywords = [
     "schrodinger-equation",
-    "fft",
+    "gross-pitaevskii",
+    "split-step-fourier",
     "quantum-mechanics",
     "computational-physics",
+    "bose-einstein-condensate",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Education",
     "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
@@ -25,15 +27,16 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Physics",
     "Typing :: Typed",
 ]
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=1.26", "scipy>=1.12"]
 dynamic = ["version"]
 
 [project.optional-dependencies]
-examples = ["matplotlib>=3.8"]
+examples = ["matplotlib>=3.8", "pillow>=10"]
 
 [project.urls]
 Source = "https://github.com/Alisama20/splitstep"
 Issues = "https://github.com/Alisama20/splitstep/issues"
+Changelog = "https://github.com/Alisama20/splitstep/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 dev = ["mypy>=1.13", "pytest>=8", "pytest-cov>=6", "ruff>=0.9"]
@@ -42,7 +45,7 @@ dev = ["mypy>=1.13", "pytest>=8", "pytest-cov>=6", "ruff>=0.9"]
 path = "src/splitstep/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "examples"]
+include = ["src", "tests", "examples", "CHANGELOG.md", "CITATION.cff"]
 
 [tool.pytest.ini_options]
 addopts = ["--strict-config", "--strict-markers", "--doctest-modules"]
@@ -53,10 +56,17 @@ filterwarnings = ["error"]
 source = ["splitstep"]
 branch = true
 
+[tool.coverage.report]
+fail_under = 95
+
 [tool.mypy]
 strict = true
 packages = ["splitstep"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = "scipy.*"
+ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
