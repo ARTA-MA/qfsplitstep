@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from fft import fft_rec, fft_it
+from splitstep.radix2 import fft_it, fft_rec
 
 TOL = 1e-9
 

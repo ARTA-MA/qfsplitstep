@@ -1,15 +1,15 @@
 """Numerical verification of fundamental DFT properties:
 
-  * F^{-1} F = I          (inverse on the right)
-  * F F^{-1} = I          (inverse on the left)
-  * F^4 = N^2 I           (DFT to the fourth power)
-  * Parseval: ||F x||_2 = sqrt(N) * ||x||_2
+* F^{-1} F = I          (inverse on the right)
+* F F^{-1} = I          (inverse on the left)
+* F^4 = N^2 I           (DFT to the fourth power)
+* Parseval: ||F x||_2 = sqrt(N) * ||x||_2
 """
 
 import numpy as np
 import pytest
 
-from fft import fft_rec, fft_it
+from splitstep.radix2 import fft_it, fft_rec
 
 TOL = 1e-9
 
@@ -38,7 +38,7 @@ def test_F_to_the_fourth(impl, N):
     rng = np.random.default_rng(2)
     x = rng.standard_normal(N) + 1j * rng.standard_normal(N)
     y = impl(impl(impl(impl(x))))
-    assert np.linalg.norm(y - (N ** 2) * x) < TOL * (N ** 2) * np.linalg.norm(x)
+    assert np.linalg.norm(y - (N**2) * x) < TOL * (N**2) * np.linalg.norm(x)
 
 
 @pytest.mark.parametrize("impl", [fft_rec, fft_it])

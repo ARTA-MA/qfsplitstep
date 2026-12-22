@@ -8,7 +8,7 @@ For integer frequencies 0 < f < N/2::
 
 import numpy as np
 
-from fft import fft_rec, fft_it
+from splitstep.radix2 import fft_it, fft_rec
 
 TOL = 1e-9
 
@@ -23,16 +23,16 @@ def test_sines_and_cosines():
     amps_cos = [0.8, 0.5]
 
     x = np.zeros(N)
-    for f, a in zip(freqs_sin, amps_sin):
+    for f, a in zip(freqs_sin, amps_sin, strict=True):
         x += a * np.sin(2 * np.pi * f * n / N)
-    for f, a in zip(freqs_cos, amps_cos):
+    for f, a in zip(freqs_cos, amps_cos, strict=True):
         x += a * np.cos(2 * np.pi * f * n / N)
 
     Xa = np.zeros(N, dtype=complex)
-    for f, a in zip(freqs_sin, amps_sin):
+    for f, a in zip(freqs_sin, amps_sin, strict=True):
         Xa[f] += -1j * a * N / 2
         Xa[N - f] += 1j * a * N / 2
-    for f, a in zip(freqs_cos, amps_cos):
+    for f, a in zip(freqs_cos, amps_cos, strict=True):
         Xa[f] += a * N / 2
         Xa[N - f] += a * N / 2
 
