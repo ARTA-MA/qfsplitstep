@@ -82,6 +82,10 @@ Each script in [`examples/`](examples) writes the figure shown here. They also n
 |:--:|:--:|
 | ![Six lowest states of a double well](docs/images/bound_states.png) | ![Error of a coherent state after one period](docs/images/convergence.png) |
 
+**A driven double well** ([`driven_double_well.py`](examples/driven_double_well.py)). A weak periodic tilt transfers population from the ground state to the first excited state and back. The dashed curve is the two-level Rabi prediction.
+
+![First excited state population rising from zero to nearly one and returning to zero](docs/images/driven_double_well.png)
+
 ## Validation
 
 | Check | Exact result | Agreement |
